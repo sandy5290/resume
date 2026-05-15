@@ -1,0 +1,190 @@
+window.resumeData = {
+  name: "Sandeep Patil",
+  title: "Data Scientist",
+  lastUpdated: "May 2026",
+  location: "Hyderabad, India",
+  publicContactNote: "Contact details available on request.",
+  summary:
+    "Data Scientist and AI platform builder with 9+ years of total experience, including 6+ years in machine learning, NLP, data mining, predictive modeling, and AI automation. Currently leading enterprise AI search platform development with Azure AI Search, OpenAI, vector retrieval, and FastAPI, with earlier experience building production data workflows, classification models, scraping pipelines, and analytics dashboards.",
+  roleVariants: [
+    {
+      id: "data-scientist",
+      label: "Data Scientist",
+      format: "technical",
+      title: "Data Scientist",
+      summary:
+        "Data Scientist with 6+ years of experience building machine learning, NLP, product categorization, data mining, and analytics automation solutions. Strong record of converting large, messy datasets into validated workflows, predictive models, dashboards, and measurable business outcomes.",
+      skills: [
+        "Python",
+        "Machine Learning",
+        "NLP",
+        "Predictive Modeling",
+        "Data Mining",
+        "Feature Engineering",
+        "Model Evaluation",
+        "Power BI",
+        "MySQL",
+        "Selenium",
+        "Pydantic",
+      ],
+    },
+    {
+      id: "genai-engineer",
+      label: "GenAI / LLM Engineer",
+      format: "technical",
+      title: "GenAI / LLM Engineer",
+      summary:
+        "GenAI engineer focused on LLM-powered automation, enterprise search, hybrid retrieval, Azure AI Search, OpenAI integrations, and Python/FastAPI backend systems. Experienced in building intelligent retrieval workflows, evaluation metrics, and AI-assisted extraction tools for production use cases.",
+      skills: [
+        "Python",
+        "OpenAI",
+        "Azure AI Search",
+        "Vector Search",
+        "Hybrid Search",
+        "Embeddings",
+        "LangChain",
+        "FastAPI",
+        "NLP",
+        "Evaluation Metrics",
+        "Pydantic",
+      ],
+    },
+    {
+      id: "data-science-manager",
+      label: "Data Science Manager",
+      format: "executive",
+      title: "Senior Technical Manager - Data & AI",
+      summary:
+        "Data and AI leader with 9+ years of experience across data science, enterprise search, automation, and production analytics. Experienced in mentoring engineers, leading AI platform development, and translating data science capabilities into scalable systems that improve discovery, decision-making, and operational efficiency.",
+      skills: [
+        "AI Platform Leadership",
+        "Enterprise Search",
+        "Technical Mentoring",
+        "Machine Learning",
+        "Cloud AI",
+        "Azure",
+        "OpenAI",
+        "Evaluation Metrics",
+        "Data Products",
+        "Power BI",
+      ],
+    },
+  ],
+  links: [
+    {
+      label: "LinkedIn",
+      url: "https://www.linkedin.com/in/spsandeep/",
+    },
+    {
+      label: "AutoResearch - Research Expert",
+      url: "https://play.google.com/store/apps/details?id=com.connectstrings.ask_to_search&hl=en",
+    },
+    {
+      label: "Xplain It",
+      url: "https://chromewebstore.google.com/detail/xplain-it/coipobnfgmdpchdlmnefhgdgphbhdhle",
+    },
+    {
+      label: "GitHub",
+      url: "https://github.com/sandy5290",
+    },
+  ],
+  skills: [
+    "Python",
+    "Machine Learning",
+    "NLP",
+    "Generative AI",
+    "Enterprise Search",
+    "Azure AI Search",
+    "OpenAI",
+    "FastAPI",
+    "LangChain",
+    "Data Mining",
+    "Power BI",
+    "MySQL",
+    "AWS",
+  ],
+  languages: ["English", "Hindi", "Kannada"],
+  projects: [
+    {
+      name: "AutoResearch - Research Expert",
+      url: "https://play.google.com/store/apps/details?id=com.connectstrings.ask_to_search&hl=en",
+      summary:
+        "Independent Android research assistant that helps users frame search-oriented questions and explore information more efficiently.",
+      highlights: [
+        "Built as an independent AI/product initiative outside core employment",
+        "Published on Google Play for real user access",
+        "Demonstrates practical interest in research workflows, discovery, and AI-assisted productivity",
+      ],
+    },
+    {
+      name: "Xplain It",
+      url: "https://chromewebstore.google.com/detail/xplain-it/coipobnfgmdpchdlmnefhgdgphbhdhle",
+      summary:
+        "Chrome extension that helps users understand selected web content through quick, contextual explanations.",
+      highlights: [
+        "Published on Chrome Web Store as a browser-based productivity tool",
+        "Designed for learning, reading, and research use cases",
+        "Shows hands-on product thinking beyond backend and analytics work",
+      ],
+    },
+  ],
+  experience: [
+    {
+      role: "Senior Technical Manager",
+      company: "HCLTech",
+      location: "Hyderabad",
+      period: "June 2025 - Present",
+      focus: "Enterprise Search Engine",
+      highlights: [
+        "Lead development of an enterprise AI search platform using Azure AI Search, OpenAI, vector retrieval, and Python services for context-aware information discovery.",
+        "Design backend services with FastAPI, Python, and Azure App Services to integrate structured and unstructured enterprise data sources.",
+        "Implement hybrid retrieval patterns combining keyword and vector search to improve search relevance while managing latency and operational complexity.",
+        "Build evaluation workflows using precision, recall, and relevance metrics to measure retrieval quality and guide platform improvements.",
+        "Mentor engineers and support adoption of cloud-native AI, search, and retrieval practices across delivery teams.",
+      ],
+    },
+    {
+      role: "Data Scientist",
+      company: "Powrofyou",
+      location: "Remote",
+      period: "2019 - June 2025",
+      focus: "AI-Driven Automation, Data Solutions, and Model Building",
+      highlights: [
+        "Built Python and LLM-assisted workflows to extract information from raw inputs and classify outputs into business-ready categories.",
+        "Created AI-assisted visualization tooling that converts user queries into dynamic charts, reducing manual reporting and analysis effort.",
+        "Automated transformation of raw URL and product data into structured datasets through scraping, data mining, and data engineering, reducing task completion time by 80%.",
+        "Implemented Pydantic-based validation for production data storage to improve consistency, completeness, and traceability of records.",
+        "Analyzed datasets of 600,000 to 800,000 rows using Python and Power BI, producing dashboards that supported business decision-making.",
+        "Engineered Selenium scraping pipelines to retrieve product details from 100+ e-commerce sites for downstream analysis and modeling.",
+        "Developed a two-level product categorization model with 24 level-one categories and 250+ level-two categories, trained on 200,000+ unique products.",
+        "Used text vectorization and multinomial logistic regression to achieve approximately 89.5% level-one accuracy and 88% level-two accuracy on test data.",
+      ],
+    },
+    {
+      role: "Software Engineer",
+      company: "LTI",
+      location: "Pune",
+      period: "2015 - 2018",
+      focus: "Trade and Treasury Application Support",
+      highlights: [
+        "Managed real-time support for 15 Trade and Treasury application suites across NAM, EMEA, and ASPAC regions using ITRS, ServiceNow, Autosys, and Tectia.",
+        "Translated business and support requests into SQL analysis with Oracle SQL Developer, performed root-cause investigation, and identified recurring data patterns to improve issue handling.",
+      ],
+    },
+  ],
+  education: [
+    {
+      degree: "B.E. in Computer Science",
+      school: "Dayananda Sagar College of Engineering",
+      location: "Bengaluru",
+      period: "2011 - 2015",
+    },
+  ],
+  courses: [
+    {
+      name: "Big Data Analytics and Optimization",
+      provider: "INSOFE",
+      period: "2018 - 2019",
+    },
+  ],
+};

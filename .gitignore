@@ -1,0 +1,9 @@
+.browser-profile*/
+*-preview.png
+resume-private-data.local.js
+index-private.html
+formats/private-preview.html
+downloads/*-private.pdf
+downloads/*-public.pdf
+.DS_Store
+Thumbs.db
