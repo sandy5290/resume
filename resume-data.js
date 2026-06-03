@@ -5,7 +5,7 @@ window.resumeData = {
   location: "Hyderabad, India",
   publicContactNote: "Contact details available on request.",
   summary:
-    "Data Scientist and AI platform builder with 9+ years of total experience, including 6+ years in machine learning, NLP, data mining, predictive modeling, and AI automation. Built and shipped a production enterprise AI search platform using Azure AI Search, OpenAI, RAG, and FastAPI — now actively serving 12 enterprise applications via a shared search API. Earlier experience spans building classification models, scraping pipelines, analytics dashboards, and LLM-assisted automation workflows.",
+    "Data Scientist and AI platform builder with 10+ years of total experience, including 7+ years in machine learning, NLP, data mining, predictive modeling, and AI automation. Built and shipped a production enterprise AI search platform using Azure AI Search, OpenAI, RAG, and FastAPI — now actively serving 12 enterprise applications via a shared search API. Earlier experience includes building consumer behavior analytics platforms, product categorization models, e-commerce scraping pipelines, and client-facing dashboards for a market research startup serving clients across industries.",
   roleVariants: [
     {
       id: "data-scientist",
@@ -13,7 +13,7 @@ window.resumeData = {
       format: "technical",
       title: "Data Scientist",
       summary:
-        "Data Scientist with 6+ years of experience building machine learning, NLP, product categorization, data mining, and analytics automation solutions. Strong record of converting large, messy datasets into validated workflows, predictive models, dashboards, and measurable business outcomes — including a two-level categorization model trained on 200,000+ products achieving ~89.5% accuracy.",
+        "Data Scientist with 7+ years of experience building machine learning, NLP, product categorization, data mining, and analytics solutions for market research and enterprise use cases. Strong record of converting large, messy datasets into validated workflows, predictive models, and client-facing dashboards — including a two-level product categorization model trained on 200,000+ products achieving ~89.5% accuracy, and consumer behavior analytics serving clients across FMCG, retail, and other industries.",
       skills: [
         "Python",
         "Machine Learning",
@@ -57,7 +57,7 @@ window.resumeData = {
       format: "executive",
       title: "Senior Technical Manager - Data & AI",
       summary:
-        "Data and AI leader with 9+ years of experience across enterprise search, machine learning, automation, and production analytics. Delivered a fully deployed AI search platform adopted by 12 enterprise applications. Experienced in mentoring engineers, leading cloud-native AI development, and translating data science capabilities into scalable systems that improve discovery, decision-making, and operational efficiency.",
+        "Data and AI leader with 10+ years of experience across enterprise search, machine learning, automation, and production analytics. Delivered a fully deployed AI search platform adopted by 12 enterprise applications. Experienced in mentoring engineers, leading cloud-native AI development, and translating data science capabilities into scalable systems that improve discovery, decision-making, and operational efficiency.",
       skills: [
         "AI Platform Leadership",
         "Enterprise Search",
@@ -156,16 +156,16 @@ window.resumeData = {
       company: "Powrofyou",
       location: "Remote",
       period: "2019 - June 2025",
-      focus: "AI-Driven Automation, Data Solutions, and Model Building",
+      focus: "Market Research Analytics, ML Modeling, and Data Engineering",
       highlights: [
-        "Built Python and LLM-assisted workflows to extract information from raw inputs and classify outputs into business-ready categories.",
+        "Worked as a full-time Data Scientist at a market research startup, building data pipelines, ML models, and client-facing dashboards that helped brands understand consumer purchase behavior, brand perception, and product performance across markets.",
+        "Developed a two-level product categorization model with 24 level-one and 250+ level-two categories, trained on 200,000+ unique products — achieving ~89.5% level-one and ~88% level-two accuracy using text vectorization and multinomial logistic regression.",
+        "Engineered Selenium scraping pipelines to collect product details from 100+ e-commerce sites, feeding structured data into downstream analytics and modeling workflows.",
+        "Automated transformation of raw URL and product data into analysis-ready datasets through data mining and data engineering, reducing task completion time by 80%.",
+        "Analyzed datasets of 600,000 to 800,000 rows using Python and Power BI, producing dashboards that gave clients insight into purchase channel distribution, brand awareness, and product tracking.",
+        "Built Python and LLM-assisted workflows to extract and classify information from raw inputs into business-ready categories, reducing manual effort in client reporting.",
         "Created AI-assisted visualization tooling that converts user queries into dynamic charts, reducing manual reporting and analysis effort.",
-        "Automated transformation of raw URL and product data into structured datasets through scraping, data mining, and data engineering, reducing task completion time by 80%.",
-        "Implemented Pydantic-based validation for production data storage to improve consistency, completeness, and traceability of records.",
-        "Analyzed datasets of 600,000 to 800,000 rows using Python and Power BI, producing dashboards that supported business decision-making.",
-        "Engineered Selenium scraping pipelines to retrieve product details from 100+ e-commerce sites for downstream analysis and modeling.",
-        "Developed a two-level product categorization model with 24 level-one categories and 250+ level-two categories, trained on 200,000+ unique products.",
-        "Used text vectorization and multinomial logistic regression to achieve approximately 89.5% level-one accuracy and 88% level-two accuracy on test data.",
+        "Implemented Pydantic-based validation for production data storage to improve consistency, completeness, and traceability of client data records.",
       ],
     },
     {

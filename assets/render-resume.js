@@ -153,12 +153,12 @@
     const core = `
       ${section("Profile", `<p class="summary">${resume.summary}</p>`)}
       ${section("Skills", `<div class="chips">${skills}</div>`)}
-      ${projectsSection}
       ${section("Experience", `<div class="timeline">${experience}</div>`)}
       <div class="two-column">
         ${section("Education", `<div class="timeline">${education}</div>`)}
         ${section("Courses", `<div class="timeline">${courses}</div>`)}
       </div>
+      ${projectsSection}
       <div class="two-column">
         ${section("Languages", `<div class="chips">${languages}</div>`)}
         ${section("Profiles", `<ul>${links}</ul>`)}
@@ -177,10 +177,10 @@
         </aside>
         <main class="modern-main">
           ${section("Profile", `<p class="summary">${resume.summary}</p>`)}
-          ${projectsSection}
           ${section("Experience", `<div class="timeline">${experience}</div>`)}
           ${section("Education", `<div class="timeline">${education}</div>`)}
           ${section("Courses", `<div class="timeline">${courses}</div>`)}
+          ${projectsSection}
           ${section("Profiles", `<ul>${links}</ul>`)}
         </main>
       `;
@@ -201,12 +201,12 @@
           ${(resume.executiveHighlights || ["AI Search", "Machine Learning", "Data Products", "Automation"]).map((h) => `<span>${h}</span>`).join("")}
         </div>
         ${section("Executive Profile", `<p class="summary">${resume.summary}</p>`)}
-        ${projectsSection}
         ${section("Leadership Experience", `<div class="timeline">${experience}</div>`)}
         <div class="two-column">
           ${section("Core Skills", `<div class="chips">${skills}</div>`)}
           ${section("Education & Learning", `<div class="timeline">${education}${courses}</div>`)}
         </div>
+        ${projectsSection}
         ${section("Profiles", `<ul>${links}</ul>`)}
       `;
       return;
@@ -237,12 +237,12 @@
         ${header}
         ${section("Technical Summary", `<p class="summary">${resume.summary}</p>`)}
         ${section("Technical Stack", `<div class="tech-stack">${skills}</div>`)}
-        ${section("Featured Technical Projects", `<div class="projects">${projects}</div>`)}
         ${section("Selected Data & AI Work", `<div class="timeline">${experience}</div>`)}
         <div class="two-column">
           ${section("Education", `<div class="timeline">${education}</div>`)}
           ${section("Courses & Profiles", `<div class="timeline">${courses}</div><ul>${links}</ul>`)}
         </div>
+        ${section("Featured Technical Projects", `<div class="projects">${projects}</div>`)}
       `;
       return;
     }
