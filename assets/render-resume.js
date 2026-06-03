@@ -14,6 +14,8 @@
     { id: "modern", label: "Modern" },
     { id: "executive", label: "Executive" },
     { id: "technical", label: "Technical" },
+    { id: "minimal", label: "Minimal" },
+    { id: "compact", label: "Compact" },
   ];
 
   function roleOptions() {
@@ -196,10 +198,7 @@
           ${contactBlock(resume, { privateContact })}
         </header>
         <div class="executive-strip">
-          <span>AI Search</span>
-          <span>Machine Learning</span>
-          <span>Data Products</span>
-          <span>Automation</span>
+          ${(resume.executiveHighlights || ["AI Search", "Machine Learning", "Data Products", "Automation"]).map((h) => `<span>${h}</span>`).join("")}
         </div>
         ${section("Executive Profile", `<p class="summary">${resume.summary}</p>`)}
         ${projectsSection}

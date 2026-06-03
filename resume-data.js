@@ -1,11 +1,11 @@
 window.resumeData = {
   name: "Sandeep Patil",
-  title: "Data Scientist",
-  lastUpdated: "May 2026",
+  title: "Senior Technical Manager | Data Scientist & AI",
+  lastUpdated: "June 2026",
   location: "Hyderabad, India",
   publicContactNote: "Contact details available on request.",
   summary:
-    "Data Scientist and AI platform builder with 9+ years of total experience, including 6+ years in machine learning, NLP, data mining, predictive modeling, and AI automation. Currently leading enterprise AI search platform development with Azure AI Search, OpenAI, vector retrieval, and FastAPI, with earlier experience building production data workflows, classification models, scraping pipelines, and analytics dashboards.",
+    "Data Scientist and AI platform builder with 9+ years of total experience, including 6+ years in machine learning, NLP, data mining, predictive modeling, and AI automation. Built and shipped a production enterprise AI search platform using Azure AI Search, OpenAI, RAG, and FastAPI — now actively serving 12 enterprise applications via a shared search API. Earlier experience spans building classification models, scraping pipelines, analytics dashboards, and LLM-assisted automation workflows.",
   roleVariants: [
     {
       id: "data-scientist",
@@ -13,7 +13,7 @@ window.resumeData = {
       format: "technical",
       title: "Data Scientist",
       summary:
-        "Data Scientist with 6+ years of experience building machine learning, NLP, product categorization, data mining, and analytics automation solutions. Strong record of converting large, messy datasets into validated workflows, predictive models, dashboards, and measurable business outcomes.",
+        "Data Scientist with 6+ years of experience building machine learning, NLP, product categorization, data mining, and analytics automation solutions. Strong record of converting large, messy datasets into validated workflows, predictive models, dashboards, and measurable business outcomes — including a two-level categorization model trained on 200,000+ products achieving ~89.5% accuracy.",
       skills: [
         "Python",
         "Machine Learning",
@@ -22,6 +22,7 @@ window.resumeData = {
         "Data Mining",
         "Feature Engineering",
         "Model Evaluation",
+        "RAG",
         "Power BI",
         "MySQL",
         "Selenium",
@@ -34,19 +35,20 @@ window.resumeData = {
       format: "technical",
       title: "GenAI / LLM Engineer",
       summary:
-        "GenAI engineer focused on LLM-powered automation, enterprise search, hybrid retrieval, Azure AI Search, OpenAI integrations, and Python/FastAPI backend systems. Experienced in building intelligent retrieval workflows, evaluation metrics, and AI-assisted extraction tools for production use cases.",
+        "GenAI engineer who shipped a production enterprise AI search platform using Azure AI Search, OpenAI, RAG, and FastAPI — now serving 12 enterprise applications via a shared API. Experienced in hybrid retrieval, prompt engineering, evaluation metrics, and LLM-assisted automation workflows.",
       skills: [
         "Python",
         "OpenAI",
+        "Azure OpenAI",
         "Azure AI Search",
+        "RAG",
         "Vector Search",
         "Hybrid Search",
         "Embeddings",
+        "Prompt Engineering",
         "LangChain",
         "FastAPI",
-        "NLP",
         "Evaluation Metrics",
-        "Pydantic",
       ],
     },
     {
@@ -55,12 +57,13 @@ window.resumeData = {
       format: "executive",
       title: "Senior Technical Manager - Data & AI",
       summary:
-        "Data and AI leader with 9+ years of experience across data science, enterprise search, automation, and production analytics. Experienced in mentoring engineers, leading AI platform development, and translating data science capabilities into scalable systems that improve discovery, decision-making, and operational efficiency.",
+        "Data and AI leader with 9+ years of experience across enterprise search, machine learning, automation, and production analytics. Delivered a fully deployed AI search platform adopted by 12 enterprise applications. Experienced in mentoring engineers, leading cloud-native AI development, and translating data science capabilities into scalable systems that improve discovery, decision-making, and operational efficiency.",
       skills: [
         "AI Platform Leadership",
         "Enterprise Search",
         "Technical Mentoring",
         "Machine Learning",
+        "RAG",
         "Cloud AI",
         "Azure",
         "OpenAI",
@@ -70,6 +73,7 @@ window.resumeData = {
       ],
     },
   ],
+  executiveHighlights: ["AI Search", "RAG & Retrieval", "Machine Learning", "Data Products"],
   links: [
     {
       label: "LinkedIn",
@@ -93,11 +97,15 @@ window.resumeData = {
     "Machine Learning",
     "NLP",
     "Generative AI",
+    "RAG",
     "Enterprise Search",
     "Azure AI Search",
+    "Azure OpenAI",
     "OpenAI",
+    "Prompt Engineering",
     "FastAPI",
     "LangChain",
+    "Vector Search",
     "Data Mining",
     "Power BI",
     "MySQL",
@@ -109,22 +117,22 @@ window.resumeData = {
       name: "AutoResearch - Research Expert",
       url: "https://play.google.com/store/apps/details?id=com.connectstrings.ask_to_search&hl=en",
       summary:
-        "Independent Android research assistant that helps users frame search-oriented questions and explore information more efficiently.",
+        "Independent Android app that helps users frame better search queries and explore information more efficiently using AI-assisted research workflows.",
       highlights: [
-        "Built as an independent AI/product initiative outside core employment",
-        "Published on Google Play for real user access",
-        "Demonstrates practical interest in research workflows, discovery, and AI-assisted productivity",
+        "Independently conceived, built, and published to Google Play — fully self-driven from idea to production",
+        "Applies AI-assisted query framing to help users discover information faster and more accurately",
+        "Demonstrates end-to-end product ownership: UX thinking, AI integration, and public deployment",
       ],
     },
     {
       name: "Xplain It",
       url: "https://chromewebstore.google.com/detail/xplain-it/coipobnfgmdpchdlmnefhgdgphbhdhle",
       summary:
-        "Chrome extension that helps users understand selected web content through quick, contextual explanations.",
+        "Chrome extension that delivers instant, contextual AI explanations for any selected text on the web — designed for reading, learning, and research.",
       highlights: [
-        "Published on Chrome Web Store as a browser-based productivity tool",
-        "Designed for learning, reading, and research use cases",
-        "Shows hands-on product thinking beyond backend and analytics work",
+        "Published on the Chrome Web Store as a standalone browser productivity tool",
+        "Integrates LLM-powered explanations directly into the browsing context with zero friction",
+        "Demonstrates applied GenAI product thinking: real users, real deployment, browser-native UX",
       ],
     },
   ],
@@ -134,13 +142,13 @@ window.resumeData = {
       company: "HCLTech",
       location: "Hyderabad",
       period: "June 2025 - Present",
-      focus: "Enterprise Search Engine",
+      focus: "Enterprise AI Search Platform",
       highlights: [
-        "Lead development of an enterprise AI search platform using Azure AI Search, OpenAI, vector retrieval, and Python services for context-aware information discovery.",
-        "Design backend services with FastAPI, Python, and Azure App Services to integrate structured and unstructured enterprise data sources.",
-        "Implement hybrid retrieval patterns combining keyword and vector search to improve search relevance while managing latency and operational complexity.",
-        "Build evaluation workflows using precision, recall, and relevance metrics to measure retrieval quality and guide platform improvements.",
-        "Mentor engineers and support adoption of cloud-native AI, search, and retrieval practices across delivery teams.",
+        "Built and deployed a production enterprise AI search platform using Azure AI Search, Azure OpenAI, RAG, and FastAPI — successfully shipped to production and now serving 12 enterprise applications via a shared search API.",
+        "Designed backend services with FastAPI, Python, and Azure App Services to ingest and index structured and unstructured enterprise data sources at scale.",
+        "Implemented hybrid retrieval combining keyword and vector search, improving search relevance and reducing irrelevant results for downstream application teams.",
+        "Established evaluation workflows using precision, recall, and relevance metrics to continuously measure and improve retrieval quality across indexed data sources.",
+        "Mentored engineers on cloud-native AI, RAG patterns, and retrieval best practices, accelerating onboarding of new delivery teams onto the platform.",
       ],
     },
     {
