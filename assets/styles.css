@@ -499,72 +499,175 @@ li {
   margin-top: 5px;
 }
 
+/* ---- Modern (refined, two-column) template ---- */
 .template-modern {
-  display: grid;
-  grid-template-columns: 2.25in minmax(0, 1fr);
-  gap: 0;
-  padding: 0;
-  overflow: hidden;
+  --pad-y: 0.5in;
+  --pad-x: 0.55in;
+  --side-w: 2.05in;
+  --side-gap: 0.35in;
+  --refined-ink: #1f2a37;
+  --refined-soft: #5b6675;
+  --refined-accent: #2563eb;
+  --refined-track: #e6eaf1;
+  position: relative;
+  padding: var(--pad-y) var(--pad-x);
+  color: var(--refined-ink);
+  background: #ffffff;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.5;
 }
 
-.modern-sidebar {
-  padding: 0.38in 0.24in;
-  color: #ffffff;
-  background: #0f766e;
+.template-modern a {
+  color: var(--refined-accent);
+  text-decoration: none;
 }
 
-.modern-sidebar h1 {
+.refined-main {
+  margin-right: calc(var(--side-w) + var(--side-gap));
+}
+
+.refined-sidebar {
+  position: absolute;
+  top: var(--pad-y);
+  right: var(--pad-x);
+  width: var(--side-w);
+}
+
+.refined-header {
+  margin-bottom: 6px;
+}
+
+.refined-header h1 {
   margin: 0;
-  font-size: 31px;
-  line-height: 1;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-.modern-sidebar .title {
-  margin: 8px 0 20px;
-  color: #dff7f2;
+.refined-subtitle {
+  margin-top: 3px;
+  color: var(--refined-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.refined-header .last-updated {
+  margin-top: 4px;
+  color: var(--refined-soft);
+}
+
+.refined-section {
+  margin-top: 20px;
+}
+
+.refined-section-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
   font-size: 15px;
-  font-weight: 750;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--refined-ink);
 }
 
-.modern-sidebar .last-updated {
-  margin: -10px 0 18px;
-  color: #dff7f2;
+.refined-section-title svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
 }
 
-.modern-sidebar .contact-list {
-  justify-items: start;
-  color: #f3fffc;
-  text-align: left;
+.refined-summary {
+  margin: 0;
+  color: #2b3543;
 }
 
-.modern-sidebar .resume-section {
-  margin-top: 22px;
+.refined-job,
+.refined-entry {
+  margin-bottom: 14px;
 }
 
-.modern-sidebar .resume-section h2 {
-  color: #ffffff;
+.refined-job:last-child,
+.refined-entry:last-child {
+  margin-bottom: 0;
 }
 
-.modern-sidebar .chip {
-  color: #073b35;
-  background: #dff7f2;
-  border-color: rgba(255, 255, 255, 0.4);
+.refined-job-title,
+.refined-entry-title {
+  font-size: 13.5px;
+  font-weight: 700;
 }
 
-.modern-sidebar a {
-  color: #ffffff;
+.refined-date {
+  margin-top: 1px;
+  color: var(--refined-accent);
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
-.modern-main {
-  padding: 0.38in 0.42in;
+.refined-focus {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 12.5px;
 }
 
-.modern-main .resume-section:first-child {
-  margin-top: 0;
+.refined-job ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
 }
 
-.template-modern .two-column {
-  grid-template-columns: 1fr;
+.refined-job li {
+  margin: 4px 0;
+  color: #2b3543;
+}
+
+.refined-side-block {
+  margin-bottom: 18px;
+}
+
+.refined-side-block h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--refined-ink);
+}
+
+.refined-details {
+  display: grid;
+  gap: 4px;
+  color: var(--refined-soft);
+  font-size: 12px;
+}
+
+.refined-muted {
+  color: var(--refined-soft);
+}
+
+.bar-item {
+  margin-bottom: 10px;
+}
+
+.bar-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--refined-ink);
+}
+
+.bar-track {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--refined-track);
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--refined-accent);
 }
 
 .template-executive {
@@ -687,41 +790,29 @@ li {
   .timeline-item,
   .project-item,
   .two-column,
-  .executive-strip {
+  .executive-strip,
+  .refined-job,
+  .refined-entry {
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
   .resume-section > h2,
-  .item-head {
+  .item-head,
+  .refined-section-title {
     break-after: avoid;
     page-break-after: avoid;
   }
 
   /*
-   * A two-column grid cannot paginate cleanly, so for print the Modern template
-   * becomes a teal identity header band followed by a single, readable column.
+   * Modern keeps its two columns in print: the sidebar is absolutely placed on
+   * page one while the main column keeps its width on every page (the right area
+   * is simply blank on later pages). The @page margin supplies the outer margin,
+   * so the column insets drop to zero.
    */
   .template-modern {
-    display: block !important;
-    overflow: visible;
-    background: #ffffff !important;
-  }
-
-  .modern-sidebar {
-    padding: 10mm 12mm;
-  }
-
-  .modern-sidebar .chips {
-    gap: 6px;
-  }
-
-  .modern-main {
-    padding: 8mm 12mm 0;
-  }
-
-  .modern-main .resume-section:first-child {
-    margin-top: 0;
+    --pad-y: 0;
+    --pad-x: 0;
   }
 
   /* Keep the Executive competency strip horizontal even on the narrow print width. */
@@ -730,7 +821,7 @@ li {
   }
 }
 
-@media (max-width: 760px) {
+@media screen and (max-width: 760px) {
   .topbar,
   .hero-inner,
   .resume-header,
@@ -761,10 +852,6 @@ li {
     padding: 24px;
   }
 
-  .template-modern {
-    grid-template-columns: 1fr;
-  }
-
   .executive-header,
   .executive-strip {
     grid-template-columns: 1fr;
@@ -775,9 +862,15 @@ li {
     border-left: 0;
   }
 
-  .modern-sidebar,
-  .modern-main {
-    padding: 24px;
+  /* Stack the Modern columns on narrow screens. */
+  .refined-main {
+    margin-right: 0;
+  }
+
+  .refined-sidebar {
+    position: static;
+    width: auto;
+    margin-top: 24px;
   }
 
   .print-page {

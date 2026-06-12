@@ -121,6 +121,72 @@
     `;
   }
 
+  // ---- Modern (refined) template helpers ----
+
+  const ICONS = {
+    profile:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    work:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+    education:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2 3 6 3s6-2 6-3v-5"/></svg>',
+    courses:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg>',
+    projects:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.6 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg>',
+  };
+
+  function refinedSection(icon, title, content) {
+    return `
+      <section class="refined-section">
+        <h2 class="refined-section-title">${ICONS[icon] || ""}<span>${title}</span></h2>
+        ${content}
+      </section>
+    `;
+  }
+
+  function refinedJob(item) {
+    const bullets = item.highlights.map((point) => `<li>${point}</li>`).join("");
+    return `
+      <article class="refined-job">
+        <div class="refined-job-title">${item.role} at ${item.company}, ${item.location}</div>
+        <div class="refined-date">${item.period}</div>
+        ${item.focus ? `<div class="refined-focus">${item.focus}</div>` : ""}
+        <ul>${bullets}</ul>
+      </article>
+    `;
+  }
+
+  function refinedEntry(item) {
+    return `
+      <article class="refined-entry">
+        <div class="refined-entry-title">${item.degree || item.name}${item.school ? `, ${item.school}` : ""}${item.provider ? `, ${item.provider}` : ""}${item.location ? `, ${item.location}` : ""}</div>
+        <div class="refined-date">${item.period}</div>
+      </article>
+    `;
+  }
+
+  function refinedProject(project) {
+    const bullets = project.highlights.map((point) => `<li>${point}</li>`).join("");
+    return `
+      <article class="refined-job">
+        <div class="refined-job-title"><a href="${project.url}" target="_blank" rel="noreferrer">${project.name}</a></div>
+        ${project.summary ? `<div class="refined-focus">${project.summary}</div>` : ""}
+        <ul>${bullets}</ul>
+      </article>
+    `;
+  }
+
+  function barRow(item) {
+    const level = Math.max(0, Math.min(100, item.level ?? 90));
+    return `
+      <div class="bar-item">
+        <span class="bar-label">${item.name}</span>
+        <span class="bar-track"><span class="bar-fill" style="width:${level}%"></span></span>
+      </div>
+    `;
+  }
+
   function renderResume(target, template, options = {}) {
     const resume = getResumeData(options.variantId);
     const privateContact = options.privateContact ?? false;
@@ -164,23 +230,61 @@
     `;
 
     if (template === "modern") {
+      const refinedExperience = resume.experience.map(refinedJob).join("");
+      const refinedEducation = resume.education.map(refinedEntry).join("");
+      const refinedCourses = resume.courses.map(refinedEntry).join("");
+      const refinedProjects = resume.projects.map(refinedProject).join("");
+
+      const skillBars = (resume.skillBars || resume.skills.map((s) => ({ name: s, level: 90 })))
+        .map(barRow)
+        .join("");
+      const languageBars = (resume.languageBars || resume.languages.map((l) => ({ name: l, level: 100 })))
+        .map(barRow)
+        .join("");
+
+      const privateAvailable = Boolean(resume.phone);
+      const detailLines = [`<div>${resume.location}</div>`];
+      if (privateContact && privateAvailable) detailLines.push(`<div>${resume.phone}</div>`);
+      if (resume.email) {
+        detailLines.push(`<div><a href="mailto:${resume.email}">${resume.email}</a></div>`);
+      } else if (!(privateContact && privateAvailable)) {
+        detailLines.push(`<div class="refined-muted">${resume.publicContactNote}</div>`);
+      }
+      const linkList = resume.links
+        .map((link) => `<div><a href="${link.url}" target="_blank" rel="noreferrer">${link.label}</a></div>`)
+        .join("");
+
       target.innerHTML = `
-        <aside class="modern-sidebar">
-          <h1>${resume.name}</h1>
-          <div class="title">${resume.title}</div>
-          ${lastUpdated(resume)}
-          ${contactBlock(resume, { privateContact })}
-          ${section("Skills", `<div class="chips">${skills}</div>`)}
-          ${section("Languages", `<div class="chips">${languages}</div>`)}
+        <div class="refined-main">
+          <header class="refined-header">
+            <h1>${resume.name}</h1>
+            <div class="refined-subtitle">${resume.title}</div>
+            ${lastUpdated(resume)}
+          </header>
+          ${refinedSection("profile", "Profile", `<p class="refined-summary">${resume.summary}</p>`)}
+          ${refinedSection("work", "Employment History", refinedExperience)}
+          ${refinedSection("education", "Education", refinedEducation)}
+          ${refinedSection("courses", "Courses", refinedCourses)}
+          ${refinedSection("projects", "Featured Projects", refinedProjects)}
+        </div>
+        <aside class="refined-sidebar">
+          <section class="refined-side-block">
+            <h3>Details</h3>
+            <div class="refined-details">${detailLines.join("")}</div>
+          </section>
+          <section class="refined-side-block">
+            <h3>Links</h3>
+            <div class="refined-details">${linkList}</div>
+          </section>
+          <section class="refined-side-block">
+            <h3>Skills</h3>
+            ${skillBars}
+          </section>
+          <section class="refined-side-block">
+            <h3>Languages</h3>
+            ${languageBars}
+          </section>
         </aside>
-        <main class="modern-main">
-          ${section("Profile", `<p class="summary">${resume.summary}</p>`)}
-          ${section("Experience", `<div class="timeline">${experience}</div>`)}
-          ${section("Education", `<div class="timeline">${education}</div>`)}
-          ${section("Courses", `<div class="timeline">${courses}</div>`)}
-          ${projectsSection}
-          ${section("Profiles", `<ul>${links}</ul>`)}
-        </main>
       `;
       return;
     }

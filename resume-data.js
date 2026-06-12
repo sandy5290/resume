@@ -112,6 +112,24 @@ window.resumeData = {
     "AWS",
   ],
   languages: ["English", "Hindi", "Kannada"],
+  // Curated skills with proficiency (used by the Modern template's sidebar bars).
+  // Tweak names/levels freely; ATS and Executive use the full `skills` list above.
+  skillBars: [
+    { name: "Python", level: 95 },
+    { name: "Machine Learning", level: 92 },
+    { name: "Generative AI / LLMs", level: 90 },
+    { name: "RAG & Vector Search", level: 88 },
+    { name: "Azure AI Search", level: 85 },
+    { name: "NLP", level: 85 },
+    { name: "FastAPI", level: 82 },
+    { name: "Power BI", level: 80 },
+    { name: "SQL / MySQL", level: 78 },
+  ],
+  languageBars: [
+    { name: "English", level: 95 },
+    { name: "Hindi", level: 100 },
+    { name: "Kannada", level: 100 },
+  ],
   projects: [
     {
       name: "AutoResearch - Research Expert",

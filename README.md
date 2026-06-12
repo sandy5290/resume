@@ -12,7 +12,9 @@ see on the site. There are no pre-generated PDF files to keep in sync.
 Three templates are available:
 
 - **ATS / Plain** — single-column, no colours, maximum applicant-tracking-system compatibility.
-- **Modern** — two-column layout with an accent sidebar, for sharing your link directly.
+- **Modern** — clean two-column layout: a main column (Profile, Employment, Education,
+  Courses, Projects) plus a right sidebar with Details, Links, and skill / language
+  proficiency bars. Section icons and subtle blue accents.
 - **Executive** — refined serif layout for senior / leadership roles.
 
 Role-targeted variants (General, Data Scientist, GenAI Engineer, Data Science Manager)
@@ -23,6 +25,10 @@ are configured in the `roleVariants` array inside `resume-data.js`.
 Edit `resume-data.js`, commit, and push. That's the entire workflow — the site and
 all PDFs update automatically. The public site never includes a phone number; local
 private contact details can live in `resume-private-data.local.js` (Git-ignored).
+
+The Modern sidebar bars come from the `skillBars` and `languageBars` arrays in
+`resume-data.js` — adjust the `name` and `level` (0–100) of each as you like. ATS and
+Executive use the full `skills` list instead.
 
 ## Download a PDF
 
