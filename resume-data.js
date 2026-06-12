@@ -10,7 +10,7 @@ window.resumeData = {
     {
       id: "data-scientist",
       label: "Data Scientist",
-      format: "technical",
+      format: "ats",
       title: "Data Scientist",
       summary:
         "Data Scientist with 7+ years of experience building machine learning, NLP, product categorization, data mining, and analytics solutions for market research and enterprise use cases. Strong record of converting large, messy datasets into validated workflows, predictive models, and client-facing dashboards — including a two-level product categorization model trained on 200,000+ products achieving ~89.5% accuracy, and consumer behavior analytics serving clients across FMCG, retail, and other industries.",
@@ -32,7 +32,7 @@ window.resumeData = {
     {
       id: "genai-engineer",
       label: "GenAI / LLM Engineer",
-      format: "technical",
+      format: "ats",
       title: "GenAI / LLM Engineer",
       summary:
         "GenAI engineer who shipped a production enterprise AI search platform using Azure AI Search, OpenAI, RAG, and FastAPI — now serving 12 enterprise applications via a shared API. Experienced in hybrid retrieval, prompt engineering, evaluation metrics, and LLM-assisted automation workflows.",

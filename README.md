@@ -1,67 +1,56 @@
 # Sandeep Patil Resume
 
-This repository hosts a resume website and downloadable PDF variants for GitHub Pages.
+A single-source, hosted resume website with high-quality, print-ready PDF export.
+Built as static HTML/CSS/JS and deployed on GitHub Pages.
+
+## How It Works
+
+All content lives in one file — `resume-data.js`. The website and every PDF are
+rendered live from that file, so the PDF you download **always matches** what you
+see on the site. There are no pre-generated PDF files to keep in sync.
+
+Three templates are available:
+
+- **ATS / Plain** — single-column, no colours, maximum applicant-tracking-system compatibility.
+- **Modern** — two-column layout with an accent sidebar, for sharing your link directly.
+- **Executive** — refined serif layout for senior / leadership roles.
+
+Role-targeted variants (General, Data Scientist, GenAI Engineer, Data Science Manager)
+are configured in the `roleVariants` array inside `resume-data.js`.
 
 ## Edit the Resume
 
-Update `resume-data.js`. The website and all public formats read from that single file.
+Edit `resume-data.js`, commit, and push. That's the entire workflow — the site and
+all PDFs update automatically. The public site never includes a phone number; local
+private contact details can live in `resume-private-data.local.js` (Git-ignored).
 
-The public website and public PDFs do not include a phone number. Local private contact details live in `resume-private-data.local.js`, which is ignored by Git and should not be pushed.
+## Download a PDF
 
-Role-targeted versions are configured in the `roleVariants` array inside `resume-data.js`.
+On the homepage:
 
-The homepage builder lets you combine:
+1. Pick a **role** and **format**.
+2. Click **Download PDF** — a clean print view opens and the browser's save dialog appears.
+3. Choose **Save as PDF**.
 
-- role target: general, data scientist, GenAI engineer, or data science manager
-- format: ATS, modern, executive, or technical
-- contact mode: public on the hosted site, private only from `index-private.html` locally
+The print styles preserve colours and keep sections and job entries from splitting
+awkwardly across pages, so the exported PDF is crisp, selectable (ATS-readable), and
+matches the on-screen design. **In the save dialog:** set *Margins* to **Default**,
+turn on **Background graphics**, and turn off **Headers and footers** (this removes the
+date / URL / page-number lines).
 
 ## Preview Locally
 
-Open `index.html` in a browser for the public-safe version.
+Serve the folder and open it in a browser (so the relative scripts load):
 
-For local private resume generation, create `resume-private-data.local.js` and open `index-private.html`. Both are ignored by Git.
-
-## Generate PDFs
-
-Run this from PowerShell:
-
-```powershell
-.\scripts\generate-pdfs.ps1
+```bash
+python3 -m http.server 8080
+# then open http://localhost:8080
 ```
-
-The script creates PDFs for every public format and role combination. It also creates local `-private.pdf` files when `resume-private-data.local.js` exists.
-
-Public PDFs use normal names and are safe to publish, for example:
-
-- `downloads/sandeep-patil-resume-modern.pdf`
-- `downloads/sandeep-patil-resume-technical-genai-engineer.pdf`
-
-Private local PDFs add `-private` before `.pdf` and are ignored by Git, for example:
-
-- `downloads/sandeep-patil-resume-modern-private.pdf`
-- `downloads/sandeep-patil-resume-technical-genai-engineer-private.pdf`
-
-## Verify Before Publishing
-
-Run this before pushing:
-
-```powershell
-.\scripts\verify-public.ps1
-```
-
-It checks that private/local-only files are not tracked, expected public PDFs exist, and private contact tokens do not appear in tracked files.
 
 ## Publish
 
-Push the repository to GitHub and enable GitHub Pages from the `main` branch and `/root` folder. The public URL will be:
+Push to GitHub and enable GitHub Pages from the `main` branch, `/root` folder:
 
 ```text
-https://sandy5290.github.io/<repository-name>/
-```
-
-If the repository is named `sandy5290.github.io`, the URL will be:
-
-```text
-https://sandy5290.github.io/
+https://sandy5290.github.io/resume/
 ```

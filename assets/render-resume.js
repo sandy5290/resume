@@ -10,29 +10,27 @@
   }
 
   const formats = [
-    { id: "ats", label: "ATS" },
+    { id: "ats", label: "ATS / Plain" },
     { id: "modern", label: "Modern" },
     { id: "executive", label: "Executive" },
-    { id: "technical", label: "Technical" },
-    { id: "minimal", label: "Minimal" },
-    { id: "compact", label: "Compact" },
   ];
 
   function roleOptions() {
     return [{ id: "default", label: "General Resume" }, ...(baseData.roleVariants || [])];
   }
 
-  function pdfFileName(format, role, contact) {
+  function pdfBaseName(format, role, contact) {
     const rolePart = role && role !== "default" ? `-${role}` : "";
     const contactPart = contact === "private" ? "-private" : "";
-    return `sandeep-patil-resume-${format}${rolePart}${contactPart}.pdf`;
+    return `sandeep-patil-resume-${format}${rolePart}${contactPart}`;
   }
 
-  function printableUrl(format, role, contact) {
+  function printableUrl(format, role, contact, autoprint) {
     const params = new URLSearchParams();
     params.set("format", format);
     params.set("contact", contact);
     if (role && role !== "default") params.set("role", role);
+    if (autoprint) params.set("print", "1");
     const page = contact === "private" ? "private-preview.html" : "preview.html";
     return `formats/${page}?${params.toString()}`;
   }
@@ -212,41 +210,6 @@
       return;
     }
 
-    if (template === "minimal") {
-      target.innerHTML = `
-        <header class="minimal-header">
-          <h1>${resume.name}</h1>
-          <div class="title">${resume.title}</div>
-          ${lastUpdated(resume)}
-          ${contactBlock(resume, { privateContact })}
-        </header>
-        ${section("Profile", `<p class="summary">${resume.summary}</p>`)}
-        ${section("Experience", `<div class="timeline">${experience}</div>`)}
-        ${section("Projects", `<div class="projects">${projects}</div>`)}
-        ${section("Skills", `<p class="inline-list">${resume.skills.join(" / ")}</p>`)}
-        <div class="two-column">
-          ${section("Education", `<div class="timeline">${education}</div>`)}
-          ${section("Profiles", `<ul>${links}</ul>`)}
-        </div>
-      `;
-      return;
-    }
-
-    if (template === "technical") {
-      target.innerHTML = `
-        ${header}
-        ${section("Technical Summary", `<p class="summary">${resume.summary}</p>`)}
-        ${section("Technical Stack", `<div class="tech-stack">${skills}</div>`)}
-        ${section("Selected Data & AI Work", `<div class="timeline">${experience}</div>`)}
-        <div class="two-column">
-          ${section("Education", `<div class="timeline">${education}</div>`)}
-          ${section("Courses & Profiles", `<div class="timeline">${courses}</div><ul>${links}</ul>`)}
-        </div>
-        ${section("Featured Technical Projects", `<div class="projects">${projects}</div>`)}
-      `;
-      return;
-    }
-
     target.innerHTML = `${header}${core}`;
   }
 
@@ -295,9 +258,10 @@
                   }
                 </fieldset>
                 <div class="download-grid">
-                  <a class="button primary" data-builder-download href="downloads/sandeep-patil-resume-modern.pdf">Download selected PDF</a>
-                  <a class="button" data-builder-open href="formats/preview.html?format=modern&contact=public">Open printable view</a>
+                  <a class="button primary" data-builder-download target="_blank" rel="noopener" href="formats/preview.html?format=modern&contact=public&print=1">Download PDF</a>
+                  <a class="button" data-builder-open target="_blank" rel="noopener" href="formats/preview.html?format=modern&contact=public">Open printable view</a>
                 </div>
+                <p class="builder-hint">Download opens a print view and the Save dialog — choose <strong>Save as PDF</strong>. For a clean result, set Margins to <strong>Default</strong>, turn on <strong>Background graphics</strong>, and turn off <strong>Headers and footers</strong>.</p>
               </aside>
             </div>
           </section>
@@ -324,14 +288,12 @@
       const format = formatSelect.value;
       const role = roleSelect.value;
       const contact = selectedContact();
-      const fileName = pdfFileName(format, role, contact);
-      const url = printableUrl(format, role, contact);
       renderResume(preview, format, {
         privateContact: contact === "private",
         variantId: role === "default" ? undefined : role,
       });
-      downloadLink.href = `downloads/${fileName}`;
-      openLink.href = url;
+      downloadLink.href = printableUrl(format, role, contact, true);
+      openLink.href = printableUrl(format, role, contact, false);
     }
 
     formatSelect.addEventListener("change", updateBuilder);
@@ -350,10 +312,21 @@
     const template = params.get("format") || root.dataset.resumeFormat || "modern";
     const contact = params.get("contact") || root.dataset.contact || "public";
     const variantId = params.get("role") || root.dataset.resumeVariant;
+    const role = variantId || "default";
     renderResume(root, template, {
       privateContact: contact === "private",
       variantId,
     });
+
+    // The print/PDF filename defaults to document.title in most browsers.
+    document.title = pdfBaseName(template, role, contact);
+
+    if (params.get("print") === "1") {
+      // Wait for layout/fonts to settle, then open the save dialog.
+      window.addEventListener("load", () => {
+        setTimeout(() => window.print(), 350);
+      });
+    }
   }
 
   window.resumeRenderer = { renderResume };

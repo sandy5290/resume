@@ -209,6 +209,13 @@ button {
   background: #ffffff;
 }
 
+.builder-hint {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 .resume-preview {
   width: min(1100px, calc(100% - 32px));
   margin: 0 auto 56px;
@@ -560,80 +567,6 @@ li {
   grid-template-columns: 1fr;
 }
 
-.template-compact .resume-document {
-  padding: 30px 34px;
-  font-size: 13px;
-  line-height: 1.35;
-}
-
-.template-compact {
-  padding: 0.28in 0.34in;
-  font-size: 11.5px;
-  line-height: 1.26;
-}
-
-.template-compact .resume-section {
-  margin-top: 10px;
-}
-
-.template-compact .resume-header {
-  grid-template-columns: minmax(0, 1fr) 2.1in;
-  gap: 12px;
-  padding-bottom: 10px;
-}
-
-.template-compact .resume-header h1 {
-  font-size: 26px;
-}
-
-.template-compact .resume-header .title {
-  font-size: 14px;
-}
-
-.template-compact .resume-section h2 {
-  margin-bottom: 5px;
-  font-size: 11px;
-}
-
-.template-compact .projects {
-  gap: 7px;
-}
-
-.template-compact .project-item h3 {
-  font-size: 12.5px;
-}
-
-.template-compact .project-item p {
-  margin-top: 2px;
-}
-
-.template-compact .item-head h3 {
-  font-size: 14px;
-}
-
-.template-compact .timeline {
-  gap: 8px;
-}
-
-.template-compact ul {
-  margin-top: 4px;
-  padding-left: 16px;
-}
-
-.template-compact li {
-  margin: 2px 0;
-}
-
-.template-compact .chip {
-  padding: 2px 5px;
-  font-size: 10.5px;
-}
-
-.template-compact .two-column {
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-
 .template-executive {
   padding: 0.46in;
   color: #111827;
@@ -704,111 +637,20 @@ li {
   border-color: #cbd5e1;
 }
 
-.template-minimal {
-  padding: 0.5in 0.58in;
-  color: #111827;
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 12.5px;
-  line-height: 1.38;
-}
-
-.minimal-header {
-  padding-bottom: 14px;
-  border-bottom: 1px solid #111827;
-  text-align: center;
-}
-
-.minimal-header h1 {
-  margin: 0;
-  font-size: 30px;
-  font-weight: 650;
-}
-
-.minimal-header .title {
-  margin: 5px 0 8px;
-  color: #111827;
-  font-size: 14px;
-}
-
-.minimal-header .contact-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  justify-content: center;
-  color: #374151;
-  text-align: center;
-}
-
-.template-minimal .resume-section {
-  margin-top: 16px;
-}
-
-.template-minimal .resume-section h2 {
-  color: #111827;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  border-bottom: 1px solid #d1d5db;
-  padding-bottom: 4px;
-}
-
-.template-minimal .item-head h3 {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.template-minimal .focus {
-  color: #111827;
-}
-
-.inline-list {
-  margin: 0;
-}
-
-.template-technical {
-  padding: 0.36in 0.42in;
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 12.5px;
-}
-
-.template-technical .resume-header {
-  border-bottom: 4px solid #2563eb;
-}
-
-.template-technical .resume-header .title,
-.template-technical .focus,
-.template-technical .resume-section h2 {
-  color: #2563eb;
-}
-
-.tech-stack {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-}
-
-.tech-stack .chip {
-  width: 100%;
-  color: #1e3a8a;
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  text-align: center;
-}
-
-.template-technical .timeline-item {
-  border-left: 3px solid #dbeafe;
-  padding-left: 12px;
-}
-
-.template-technical .resume-section {
-  margin-top: 18px;
-}
-
 @page {
   size: A4;
-  margin: 0;
+  margin: 12mm;
 }
 
 @media print {
+  /* Preserve every background colour and accent in the exported PDF. */
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   body,
   .format-page {
     background: #ffffff;
@@ -823,19 +665,68 @@ li {
   .resume-preview,
   .print-page {
     width: auto;
+    min-height: 0;
     margin: 0;
+    box-shadow: none;
   }
 
-  .resume-card,
-  .print-page {
+  .resume-card {
     border: 0;
     box-shadow: none;
   }
 
+  /* The @page margin governs printed margins, so drop on-screen padding to avoid doubling it. */
   .resume-document {
-    width: 8.27in;
-    min-height: 11.69in;
+    width: auto;
+    min-height: 0;
     margin: 0;
+    padding: 0 !important;
+  }
+
+  /* Keep individual entries, headings, and grouped blocks from splitting across pages. */
+  .timeline-item,
+  .project-item,
+  .two-column,
+  .executive-strip {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .resume-section > h2,
+  .item-head {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /*
+   * A two-column grid cannot paginate cleanly, so for print the Modern template
+   * becomes a teal identity header band followed by a single, readable column.
+   */
+  .template-modern {
+    display: block !important;
+    overflow: visible;
+    background: #ffffff !important;
+  }
+
+  .modern-sidebar {
+    padding: 10mm 12mm;
+  }
+
+  .modern-sidebar .chips {
+    gap: 6px;
+  }
+
+  .modern-main {
+    padding: 8mm 12mm 0;
+  }
+
+  .modern-main .resume-section:first-child {
+    margin-top: 0;
+  }
+
+  /* Keep the Executive competency strip horizontal even on the narrow print width. */
+  .executive-strip {
+    grid-template-columns: repeat(4, 1fr) !important;
   }
 }
 
@@ -875,8 +766,7 @@ li {
   }
 
   .executive-header,
-  .executive-strip,
-  .tech-stack {
+  .executive-strip {
     grid-template-columns: 1fr;
   }
 
