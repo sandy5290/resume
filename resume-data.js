@@ -1,6 +1,6 @@
 window.resumeData = {
   name: "Sandeep Patil",
-  title: "Senior Technical Manager | Data Scientist & AI",
+  title: "Technical Architect | Data Scientist & AI",
   lastUpdated: "June 2026",
   location: "Hyderabad, India",
   publicContactNote: "Contact details available on request.",
@@ -52,10 +52,10 @@ window.resumeData = {
       ],
     },
     {
-      id: "data-science-manager",
-      label: "Data Science Manager",
+      id: "data-ai-leadership",
+      label: "Data & AI Leadership",
       format: "executive",
-      title: "Senior Technical Manager - Data & AI",
+      title: "Technical Architect - Data & AI",
       summary:
         "Data and AI leader with 10+ years of experience across enterprise search, machine learning, automation, and production analytics. Delivered a fully deployed AI search platform adopted by 12 enterprise applications. Experienced in mentoring engineers, leading cloud-native AI development, and translating data science capabilities into scalable systems that improve discovery, decision-making, and operational efficiency.",
       skills: [
@@ -156,7 +156,7 @@ window.resumeData = {
   ],
   experience: [
     {
-      role: "Senior Technical Manager",
+      role: "Technical Architect",
       company: "HCLTech",
       location: "Hyderabad",
       period: "June 2025 - Present",
