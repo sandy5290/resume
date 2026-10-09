@@ -1,11 +1,11 @@
 window.resumeData = {
   name: "Sandeep Patil",
   title: "Technical Architect | Data Scientist & AI",
-  lastUpdated: "June 2026",
+  lastUpdated: "October 2026",
   location: "Hyderabad, India",
   publicContactNote: "Contact details available on request.",
   summary:
-    "Data Scientist and AI platform builder with 10+ years of total experience, including 7+ years in machine learning, NLP, data mining, predictive modeling, and AI automation. Built and shipped a production enterprise AI search platform using Azure AI Search, OpenAI, RAG, and FastAPI — now actively serving 12 enterprise applications via a shared search API. Earlier experience includes building consumer behavior analytics platforms, product categorization models, e-commerce scraping pipelines, and client-facing dashboards for a market research startup serving clients across industries.",
+    "Technical Architect and Data Scientist with 10+ years of experience, including 7+ years in machine learning, NLP, data mining, predictive modeling, and AI automation. Built and shipped a production enterprise AI search platform using Azure AI Search, OpenAI, RAG, and FastAPI that serves 12 enterprise applications through a shared search API, and architected an AI contract translation service that combines OCR, LLM-based translation, and layout-preserving PDF reconstruction. Earlier, built consumer behavior analytics, product categorization models, e-commerce scraping pipelines, and client-facing dashboards for a market research startup.",
   roleVariants: [
     {
       id: "data-scientist",
@@ -35,7 +35,7 @@ window.resumeData = {
       format: "ats",
       title: "GenAI / LLM Engineer",
       summary:
-        "GenAI engineer who shipped a production enterprise AI search platform using Azure AI Search, OpenAI, RAG, and FastAPI — now serving 12 enterprise applications via a shared API. Experienced in hybrid retrieval, prompt engineering, evaluation metrics, and LLM-assisted automation workflows.",
+        "GenAI engineer who shipped a production enterprise AI search platform using Azure AI Search, OpenAI, RAG, and FastAPI that serves 12 enterprise applications via a shared API, and architected an AI contract translation service built on OCR, LLM translation, and glossary-driven prompting from SME feedback. Experienced in hybrid retrieval, prompt engineering, evaluation metrics, and LLM-assisted automation workflows.",
       skills: [
         "Python",
         "OpenAI",
@@ -57,7 +57,7 @@ window.resumeData = {
       format: "executive",
       title: "Technical Architect - Data & AI",
       summary:
-        "Data and AI leader with 10+ years of experience across enterprise search, machine learning, automation, and production analytics. Delivered a fully deployed AI search platform adopted by 12 enterprise applications. Experienced in mentoring engineers, leading cloud-native AI development, and translating data science capabilities into scalable systems that improve discovery, decision-making, and operational efficiency.",
+        "Data and AI leader with 10+ years of experience across enterprise search, machine learning, automation, and production analytics. Delivered a fully deployed AI search platform adopted by 12 enterprise applications and architected an AI contract translation service that returns translated, layout-preserved contracts to SAP. Experienced in mentoring engineers, leading cloud-native AI development, and turning data science capabilities into scalable systems that improve discovery, decision-making, and operational efficiency.",
       skills: [
         "AI Platform Leadership",
         "Enterprise Search",
@@ -160,13 +160,28 @@ window.resumeData = {
       company: "HCLTech",
       location: "Hyderabad",
       period: "June 2025 - Present",
-      focus: "Enterprise AI Search Platform",
-      highlights: [
-        "Built and deployed a production enterprise AI search platform using Azure AI Search, Azure OpenAI, RAG, and FastAPI — successfully shipped to production and now serving 12 enterprise applications via a shared search API.",
-        "Designed backend services with FastAPI, Python, and Azure App Services to ingest and index structured and unstructured enterprise data sources at scale.",
-        "Implemented hybrid retrieval combining keyword and vector search, improving search relevance and reducing irrelevant results for downstream application teams.",
-        "Established evaluation workflows using precision, recall, and relevance metrics to continuously measure and improve retrieval quality across indexed data sources.",
-        "Mentored engineers on cloud-native AI, RAG patterns, and retrieval best practices, accelerating onboarding of new delivery teams onto the platform.",
+      // One role, several projects: each section renders as its own sub-heading.
+      sections: [
+        {
+          focus: "Enterprise AI Search Platform",
+          highlights: [
+            "Built and deployed a production enterprise AI search platform using Azure AI Search, Azure OpenAI, RAG, and FastAPI — successfully shipped to production and now serving 12 enterprise applications via a shared search API.",
+            "Designed backend services with FastAPI, Python, and Azure App Services to ingest and index structured and unstructured enterprise data sources at scale.",
+            "Implemented hybrid retrieval combining keyword and vector search, improving search relevance and reducing irrelevant results for downstream application teams.",
+            "Established evaluation workflows using precision, recall, and relevance metrics to continuously measure and improve retrieval quality across indexed data sources.",
+            "Mentored engineers on cloud-native AI, RAG patterns, and retrieval best practices, accelerating onboarding of new delivery teams onto the platform.",
+          ],
+        },
+        {
+          focus: "AI Contract Translation Service",
+          highlights: [
+            "Architected an end-to-end OCR and translation pipeline that converts scanned, non-English wind-turbine contracts into English and returns layout-faithful PDFs to SAP.",
+            "Designed a two-layer architecture on Azure Blob Storage: contracts land from SAP in a raw container, and ingestion and translation run as separate layers, each persisting its output (raw → processed → translated) so it can be run and reprocessed independently.",
+            "Built the ingestion layer, where Tesseract OCR extracts text from each PDF with an LLM fallback for low-confidence content, writing the result to processed storage alongside a layout manifest that captures the page structure needed for reconstruction.",
+            "Built the translation layer and PDF reconstruction: extracted content is translated into the translated store, then merged with its layout manifest to rebuild each PDF, which is uploaded back to SAP.",
+            "Built an SME feedback loop that classifies reviewer edits by error type (e.g. terminology, mistranslation) and turns them into a domain glossary; relevant terms are retrieved by semantic match and injected into the translation prompt.",
+          ],
+        },
       ],
     },
     {

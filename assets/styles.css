@@ -340,6 +340,10 @@ button {
   font-weight: 750;
 }
 
+.exp-section + .exp-section {
+  margin-top: 12px;
+}
+
 ul {
   margin: 10px 0 0;
   padding-left: 20px;
@@ -799,9 +803,22 @@ li {
 
   .resume-section > h2,
   .item-head,
-  .refined-section-title {
+  .refined-section-title,
+  .refined-date {
     break-after: avoid;
     page-break-after: avoid;
+  }
+
+  /* A role with several projects is too tall to keep whole; keep each project block whole instead. */
+  .timeline-item.has-sections,
+  .refined-job.has-sections {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .exp-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   /*

@@ -79,19 +79,35 @@
     return `<div class="last-updated">Last updated: ${resume.lastUpdated}</div>`;
   }
 
+  // A role either has one focus + highlights, or several `sections` (projects within the role).
+  function itemSections(item) {
+    return item.sections || [{ focus: item.focus, highlights: item.highlights }];
+  }
+
+  function sectionBlocks(item, focusClass) {
+    return itemSections(item)
+      .map(
+        (s) => `
+          <div class="exp-section">
+            ${s.focus ? `<div class="${focusClass}">${s.focus}</div>` : ""}
+            <ul>${s.highlights.map((point) => `<li>${point}</li>`).join("")}</ul>
+          </div>
+        `
+      )
+      .join("");
+  }
+
   function experienceItem(item) {
-    const bullets = item.highlights.map((point) => `<li>${point}</li>`).join("");
     return `
-      <article class="timeline-item">
+      <article class="timeline-item${item.sections ? " has-sections" : ""}">
         <div class="item-head">
           <div>
             <h3>${item.role} - ${item.company}</h3>
             <div class="meta">${item.location}</div>
-            <div class="focus">${item.focus}</div>
           </div>
           <div class="period">${item.period}</div>
         </div>
-        <ul>${bullets}</ul>
+        ${sectionBlocks(item, "focus")}
       </article>
     `;
   }
@@ -146,13 +162,11 @@
   }
 
   function refinedJob(item) {
-    const bullets = item.highlights.map((point) => `<li>${point}</li>`).join("");
     return `
-      <article class="refined-job">
+      <article class="refined-job${item.sections ? " has-sections" : ""}">
         <div class="refined-job-title">${item.role} at ${item.company}, ${item.location}</div>
         <div class="refined-date">${item.period}</div>
-        ${item.focus ? `<div class="refined-focus">${item.focus}</div>` : ""}
-        <ul>${bullets}</ul>
+        ${sectionBlocks(item, "refined-focus")}
       </article>
     `;
   }

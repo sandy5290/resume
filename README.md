@@ -17,7 +17,7 @@ Three templates are available:
   proficiency bars. Section icons and subtle blue accents.
 - **Executive** — refined serif layout for senior / leadership roles.
 
-Role-targeted variants (General, Data Scientist, GenAI Engineer, Data Science Manager)
+Role-targeted variants (General, Data Scientist, GenAI Engineer, Data & AI Leadership)
 are configured in the `roleVariants` array inside `resume-data.js`.
 
 ## Edit the Resume
