@@ -821,15 +821,25 @@ li {
     page-break-inside: avoid;
   }
 
-  /*
-   * Modern keeps its two columns in print: the sidebar is absolutely placed on
-   * page one while the main column keeps its width on every page (the right area
-   * is simply blank on later pages). The @page margin supplies the outer margin,
-   * so the column insets drop to zero.
-   */
+  /* Keep both Modern columns in normal flow through page breaks. */
   .template-modern {
-    --pad-y: 0;
-    --pad-x: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--side-w);
+    column-gap: var(--side-gap);
+    align-items: start;
+  }
+
+  .refined-main {
+    margin-right: 0;
+  }
+
+  .refined-sidebar {
+    position: static;
+    width: auto;
+  }
+
+  .refined-side-block {
+    break-inside: avoid;
   }
 
   /* Keep the Executive competency strip horizontal even on the narrow print width. */
