@@ -256,6 +256,8 @@
         .map(barRow)
         .join("");
 
+      const platforms = (resume.platforms || []).map((name) => `<div class="refined-platform">${name}</div>`).join("");
+
       const privateAvailable = Boolean(resume.phone);
       const detailLines = [`<div>${resume.location}</div>`];
       if (privateContact && privateAvailable) detailLines.push(`<div>${resume.phone}</div>`);
@@ -294,6 +296,7 @@
             <h3>Skills</h3>
             ${skillBars}
           </section>
+          ${platforms ? `<section class="refined-side-block"><h3>Cloud & Data Platforms</h3>${platforms}</section>` : ""}
           <section class="refined-side-block">
             <h3>Languages</h3>
             ${languageBars}

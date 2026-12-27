@@ -403,7 +403,7 @@ li {
 }
 
 .print-page {
-  width: 8.27in;
+  width: min(100%, 8.27in);
   min-height: 11.69in;
   margin: 24px auto;
   box-shadow: 0 24px 70px rgba(15, 23, 42, 0.18);
@@ -649,6 +649,12 @@ li {
   color: var(--refined-soft);
 }
 
+.refined-platform {
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--refined-ink);
+}
+
 .bar-item {
   margin-bottom: 10px;
 }
@@ -803,22 +809,72 @@ li {
 
   .resume-section > h2,
   .item-head,
+  .focus,
   .refined-section-title,
-  .refined-date {
+  .refined-job-title,
+  .refined-date,
+  .refined-focus {
     break-after: avoid;
     page-break-after: avoid;
   }
 
-  /* A role with several projects is too tall to keep whole; keep each project block whole instead. */
-  .timeline-item.has-sections,
-  .refined-job.has-sections {
+  /*
+   * Safari ignores break-after, so there (and only there: the font test matches just Safari) job and
+   * project headings reserve room for the lines below them. The matching negative margin cancels the
+   * extra height, so nothing moves on the page.
+   */
+  @supports (font: -apple-system-body) {
+    .item-head,
+    .focus,
+    .refined-section-title,
+    .refined-job-title,
+    .refined-date,
+    .refined-focus {
+      --keep: 70px;
+      break-inside: avoid;
+      padding-bottom: var(--keep);
+      margin-bottom: calc(var(--keep) * -1);
+    }
+
+    .item-head,
+    .refined-date {
+      --keep: 110px;
+    }
+
+    .refined-job-title {
+      --keep: 135px;
+    }
+
+    .refined-section-title {
+      --keep: 175px;
+      margin-bottom: calc(10px - var(--keep));
+    }
+  }
+
+  /* Jobs are too tall to keep whole, so they may continue on the next page, but only between bullets. */
+  .timeline-item:has(.exp-section),
+  .refined-job:has(.exp-section) {
     break-inside: auto;
     page-break-inside: auto;
   }
 
-  .exp-section {
+  li {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  /* Safari cuts lines in half when a grid crosses a page, so stack these lists as plain blocks. */
+  .timeline,
+  .projects {
+    display: block;
+  }
+
+  .timeline > * + * {
+    margin-top: 20px;
+  }
+
+  .projects > * + * {
+    margin-top: 12px;
   }
 
   /* Keep both Modern columns in normal flow through page breaks. */
@@ -889,19 +945,59 @@ li {
     border-left: 0;
   }
 
-  /* Stack the Modern columns on narrow screens. */
-  .refined-main {
-    margin-right: 0;
-  }
-
-  .refined-sidebar {
-    position: static;
-    width: auto;
-    margin-top: 24px;
+  /* Modern keeps both columns here: an A4 page is only about 700px wide, and it should never lose them. */
+  .template-modern {
+    --pad-y: 24px;
+    --pad-x: 24px;
+    --side-w: 1.8in;
+    --side-gap: 0.28in;
   }
 
   .print-page {
-    width: min(100%, 8.27in);
     margin: 0;
+  }
+}
+
+/* On phones there is no room for two columns, so the sidebar moves up to sit right after the profile. */
+@media screen and (max-width: 600px) {
+  .template-modern {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .refined-main {
+    display: contents;
+  }
+
+  .refined-header,
+  .refined-main > .refined-section:first-of-type {
+    order: -2;
+  }
+
+  .refined-sidebar {
+    order: -1;
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    width: auto;
+    margin-top: 22px;
+  }
+
+  /* Skills and Languages: full width, with the bars in two columns. */
+  .refined-side-block:nth-child(n + 3) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+
+  .refined-side-block:nth-child(n + 3) h3 {
+    grid-column: 1 / -1;
+  }
+
+  .refined-side-block:last-child {
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 0;
   }
 }

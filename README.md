@@ -27,8 +27,9 @@ all PDFs update automatically. The public site never includes a phone number; lo
 private contact details can live in `resume-private-data.local.js` (Git-ignored).
 
 The Modern sidebar bars come from the `skillBars` and `languageBars` arrays in
-`resume-data.js` — adjust the `name` and `level` (0–100) of each as you like. ATS and
-Executive use the full `skills` list instead.
+`resume-data.js` — adjust the `name` and `level` (0–100) of each as you like. The
+`platforms` array below them is shown as plain text, without a level. ATS and Executive
+use the full `skills` list instead.
 
 ## Download a PDF
 
