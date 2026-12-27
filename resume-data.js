@@ -181,8 +181,8 @@ window.resumeData = {
         {
           focus: "AI Contract Translation Service",
           highlights: [
-            "Architected and shipped to production an AI translation service that converts scanned wind-turbine contracts in <strong>15 European languages</strong> into English and returns layout-faithful PDFs to SAP, with <strong>1,200 documents</strong> in the first batch.",
-            "<strong>Reduced critical translation errors by more than 80%</strong> (from around 50-60 to under 10) through an SME feedback loop that classifies reviewer edits and turns them into a domain glossary, retrieved by semantic match and added to the prompt, and into general prompt rules that apply across documents.",
+            "Architected and shipped to production an AI translation service that converts scanned commercial contracts in <strong>15 European languages</strong> into English and returns layout-faithful PDFs to SAP, with <strong>1,200 documents</strong> in the first batch.",
+            "<strong>Reduced critical translation errors by more than 80%</strong> through an SME feedback loop that classifies reviewer edits and turns them into a domain glossary, retrieved by semantic match and added to the prompt, and into general prompt rules that apply across documents.",
             "Built human-corrected ground truth with an in-house comparison UI and used it to compare Tesseract, RapidOCR, and IBM Granite by character error rate; selected Tesseract, which best preserved the original European characters while the others replaced them with English letters and skipped content.",
             "Routed low-confidence content, and pages where Docling detected formulas, tables, or tables of contents, to an LLM for text extraction, using Docling's layout to rebuild pages that Tesseract output could not reproduce correctly.",
             "Designed ingestion and translation as separate layers on Azure Blob Storage (raw → processed → translated), with a layout manifest used to rebuild each PDF, so each stage can be rerun independently.",
@@ -192,7 +192,7 @@ window.resumeData = {
           focus: "Enterprise AI Search Platform",
           highlights: [
             "Built and shipped a production enterprise AI search platform to replace a retiring on-premise SharePoint search, making <strong>5M+ documents across 14 document types</strong> searchable through one shared API, now used by <strong>12 enterprise applications</strong> (Azure AI Search, FastAPI).",
-            "Validated the migration on <strong>100,000 part numbers</strong> by comparing document counts and titles with the SharePoint API; manual review of the differences uncovered false positives in the old search.",
+            "Validated the migration on <strong>100,000 part numbers</strong> by comparing document counts and titles with the SharePoint API; manual review of the differences confirmed the new results were more accurate.",
             "Designed Python and FastAPI services on Azure App Services to ingest and index structured and unstructured sources, using Azure AI Document Intelligence to make <strong>part numbers inside images searchable for the first time</strong>.",
             "Combined keyword and vector search over chunks enriched with title, part number, document type, and description, to support both exact part numbers and natural-language questions.",
             "Mentored engineers on cloud-native AI, hybrid search, and retrieval best practices, accelerating onboarding of new delivery teams onto the platform.",
