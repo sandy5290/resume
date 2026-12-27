@@ -185,7 +185,7 @@ window.resumeData = {
             "<strong>Reduced critical translation errors by more than 80%</strong> through an SME feedback loop that classifies reviewer edits and turns them into a domain glossary, applied through exact-match term replacement, and into general prompt rules that apply across documents.",
             "Built human-corrected ground truth with an in-house comparison UI and used it to compare Tesseract, RapidOCR, and IBM Granite by character error rate; selected Tesseract, which best preserved the original European characters while the others replaced them with English letters and skipped content.",
             "Routed low-confidence content, and pages where Docling detected formulas, tables, or tables of contents, to an LLM for text extraction, using Docling's layout to rebuild pages that Tesseract output could not reproduce correctly.",
-            "Designed ingestion and translation as separate layers on Azure Blob Storage (raw → processed → translated), with a layout manifest used to rebuild each PDF, so each stage can be rerun independently.",
+            "Designed ingestion and translation as rerunnable Databricks jobs over Azure Blob Storage (raw → processed → translated), with a layout manifest to rebuild each PDF and the glossary and ground truth stored in Snowflake.",
           ],
         },
         {
