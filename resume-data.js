@@ -181,7 +181,7 @@ window.resumeData = {
         {
           focus: "AI Contract Translation Service",
           highlights: [
-            "Architected and shipped to production an AI translation service that converts scanned commercial contracts in <strong>15 European languages</strong> into English and returns layout-faithful PDFs to SAP, with <strong>1,200 documents</strong> in the first batch.",
+            "Architected and shipped to production an AI translation service that converts scanned commercial contracts in <strong>15 European languages</strong> into English and returns layout-faithful PDFs to SAP, with <strong>1,000+ documents</strong> translated.",
             "<strong>Reduced critical translation errors by more than 80%</strong> through an SME feedback loop that classifies reviewer edits and turns them into a domain glossary, applied through exact-match term replacement, and into general prompt rules that apply across documents.",
             "Built human-corrected ground truth with an in-house comparison UI and used it to compare Tesseract, RapidOCR, and IBM Granite by character error rate; selected Tesseract, which best preserved the original European characters while the others replaced them with English letters and skipped content.",
             "Routed low-confidence content, and pages where Docling detected formulas, tables, or tables of contents, to an LLM for text extraction, using Docling's layout to rebuild pages that Tesseract output could not reproduce correctly.",
